@@ -31,7 +31,7 @@ class AddSitsUsers
      */
     public function index(): void
     {
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);        
+        $this->dataForm = \Core\Form::read(['SendAddSitUser', 'name', 'adms_color_id']);        
 
         if(!empty($this->dataForm['SendAddSitUser'])){
             unset($this->dataForm['SendAddSitUser']);

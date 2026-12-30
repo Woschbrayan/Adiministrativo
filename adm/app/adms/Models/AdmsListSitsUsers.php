@@ -39,7 +39,7 @@ class AdmsListSitsUsers
     }
 
     /**
-     * @return bool Retorna os registros do BD
+     * @return mixed Retorna os registros do BD
      */
     function getResultBd(): array|null
     {
@@ -47,7 +47,7 @@ class AdmsListSitsUsers
     }
 
     /**
-     * @return bool Retorna a paginação
+     * @return mixed Retorna a paginação
      */
     function getResultPg(): string|null
     {
@@ -75,7 +75,7 @@ class AdmsListSitsUsers
                             FROM adms_sits_users sit
                             INNER JOIN adms_colors AS col ON col.id=sit.adms_color_id
                             ORDER BY sit.id DESC
-                            LIMIT :limit OFFSET :offset", "limit={$this->limitResult}&offset={$pagination->getOffset()}");
+                            LIMIT :limit OFFSET :offset", ['limit' => $this->limitResult, 'offset' => $pagination->getOffset()]);
 
         $this->resultBd = $listSitsUsers->getResult();        
         if($this->resultBd){

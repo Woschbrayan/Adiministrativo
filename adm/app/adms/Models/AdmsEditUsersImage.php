@@ -48,7 +48,7 @@ class AdmsEditUsersImage
     }
 
     /**
-     * @return bool Retorna os detalhes do registro
+     * @return mixed Retorna os detalhes do registro
      */
     function getResultBd(): array|null
     {
@@ -69,7 +69,7 @@ class AdmsEditUsersImage
                             FROM adms_users
                             WHERE id=:id
                             LIMIT :limit",
-            "id={$this->id}&limit=1"
+            ['id' => $this->id, 'limit' => 1]
         );
 
         $this->resultBd = $viewUser->getResult();
@@ -91,7 +91,7 @@ class AdmsEditUsersImage
      * @param array|null $data
      * @return void
      */
-    public function update(array $data = null): void
+    public function update(array|null $data = null): void
     {
         $this->data = $data;
 
@@ -122,6 +122,7 @@ class AdmsEditUsersImage
      */
     private function valInput(): void
     {
+        $this->dataImagem['type'] = is_uploaded_file($this->dataImagem['tmp_name']) ? (string) mime_content_type($this->dataImagem['tmp_name']) : '';
         $valExtImg = new \App\adms\Models\helper\AdmsValExtImg();
         $valExtImg->validateExtImg($this->dataImagem['type']);
         if (($this->viewUser($this->data['id'])) and ($valExtImg->getResult())) {
@@ -139,8 +140,7 @@ class AdmsEditUsersImage
      */
     private function upload(): void
     {
-        $slugImg = new \App\adms\Models\helper\AdmsSlug();
-        $this->nameImg = $slugImg->slug($this->dataImagem['name']);
+        $this->nameImg = bin2hex(random_bytes(16)) . ($this->dataImagem['type'] === 'image/png' ? '.png' : '.jpg');
 
         $this->directory = "app/adms/assets/image/users/" . $this->data['id'] . "/";
 
@@ -168,7 +168,7 @@ class AdmsEditUsersImage
         $this->data['modified'] = date("Y-m-d H:i:s");
 
         $upUser = new \App\adms\Models\helper\AdmsUpdate();
-        $upUser->exeUpdate("adms_users", $this->data, "WHERE id=:id", "id={$this->data['id']}");
+        $upUser->exeUpdate("adms_users", $this->data, "WHERE id=:id", ['id' => $this->data['id']]);
 
         if ($upUser->getResult()) {
             $this->deleteImage();

@@ -45,8 +45,9 @@ class ConfigController extends Config
     public function __construct()
     {
         $this->configAdm();
-        if (!empty(filter_input(INPUT_GET, 'url', FILTER_DEFAULT))) {
-            $this->url = filter_input(INPUT_GET, 'url', FILTER_DEFAULT);
+        Form::verify();
+        if ((!empty($_GET['url'])) and (is_string($_GET['url']))) {
+            $this->url = $_GET['url'];
             //var_dump($this->url);
             $this->clearUrl();
             $this->urlArray = explode("/", $this->url);
@@ -95,7 +96,7 @@ class ConfigController extends Config
         $this->url = rtrim($this->url, "/");
         $this->format['a'] = 'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜüÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûýýþÿRr"!@#$%&*()_-+={[}]?;:.,\\\'<>°ºª ';
         $this->format['b'] = 'aaaaaaaceeeeiiiidnoooooouuuuuybsaaaaaaaceeeeiiiidnoooooouuuyybyRr-------------------------------------------------------------------------------------------------';
-        $this->url = strtr(utf8_decode($this->url), utf8_decode($this->format['a']), $this->format['b']);
+        $this->url = strtr(mb_convert_encoding($this->url, 'ISO-8859-1', 'UTF-8'), mb_convert_encoding($this->format['a'], 'ISO-8859-1', 'UTF-8'), $this->format['b']);
     }
 
     /**

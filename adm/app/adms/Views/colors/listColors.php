@@ -52,7 +52,7 @@ if (!defined('C8L6K7E')) {
                                     <?php
                                     echo "<a href='" . URLADM . "view-colors/index/$id'>Visualizar</a>";
                                     echo "<a href='" . URLADM . "edit-colors/index/$id'>Editar</a>";
-                                    echo "<a href='" . URLADM . "delete-colors/index/$id' onclick='return confirm(\"Tem certeza que deseja excluir este registro?\")'>Apagar</a>";
+                                    echo \Core\Form::deleteButton("delete-colors", $id);
                                     ?>
                                 </div>
                             </div>

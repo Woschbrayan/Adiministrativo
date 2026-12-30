@@ -46,12 +46,12 @@ class AdmsDelete extends AdmsConn
      * @param string|null|null $parseString
      * @return void
      */
-    public function exeDelete(string $table, string|null $terms = null, string|null $parseString = null): void
+    public function exeDelete(string $table, string|null $terms = null, array $params = []): void
     {
         $this->table = $table;
         $this->terms = $terms;
 
-        parse_str($parseString, $this->value);
+        $this->value = $params;
 
         $this->query = "DELETE FROM {$this->table} {$this->terms}";
 

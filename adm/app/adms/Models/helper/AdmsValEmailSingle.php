@@ -59,9 +59,9 @@ class AdmsValEmailSingle
 
         $valEmailSingle = new \App\adms\Models\helper\AdmsRead();
         if (($this->edit == true) and (!empty($this->id))) {
-            $valEmailSingle->fullRead("SELECT id FROM adms_users WHERE (email =:email OR user =:user) AND id <>:id LIMIT :limit", "email={$this->email}&user={$this->email}&id={$this->id}&limit=1");
+            $valEmailSingle->fullRead("SELECT id FROM adms_users WHERE (email =:email OR user =:user) AND id <>:id LIMIT :limit", ['email' => $this->email, 'user' => $this->email, 'id' => $this->id, 'limit' => 1]);
         } else {
-            $valEmailSingle->fullRead("SELECT id FROM adms_users WHERE email =:email LIMIT :limit", "email={$this->email}&limit=1");
+            $valEmailSingle->fullRead("SELECT id FROM adms_users WHERE email =:email LIMIT :limit", ['email' => $this->email, 'limit' => 1]);
         }
 
         $this->resultBd = $valEmailSingle->getResult();

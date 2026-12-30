@@ -852,3 +852,31 @@ select.input-adm:focus {
 /* Fim tamanho fonte */
 
 /* Fim conteudo */
+
+/* Botao de apagar: e um formulario com a aparencia dos links ao lado */
+.form-delete {
+    display: inline-block;
+}
+
+.form-delete button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.dropdown-action-item .form-delete {
+    display: block;
+}
+
+.dropdown-action-item .form-delete button {
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    text-align: left;
+}
+
+.dropdown-action-item .form-delete button:hover {
+    background-color: #ddd;
+}

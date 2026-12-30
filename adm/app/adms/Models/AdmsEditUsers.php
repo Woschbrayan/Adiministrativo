@@ -14,6 +14,7 @@ if(!defined('C8L6K7E')){
  */
 class AdmsEditUsers
 {
+    private array $listRegistryAdd;
 
     /** @var bool $result Recebe true quando executar o processo com sucesso e false quando houver erro */
     private bool $result = false;
@@ -57,7 +58,7 @@ class AdmsEditUsers
                             FROM adms_users
                             WHERE id=:id
                             LIMIT :limit",
-            "id={$this->id}&limit=1"
+            ['id' => $this->id, 'limit' => 1]
         );
 
         $this->resultBd = $viewUser->getResult();
@@ -77,7 +78,7 @@ class AdmsEditUsers
      * @param array|null $data
      * @return void
      */
-    public function update(array $data = null): void
+    public function update(array|null $data = null): void
     {
         $this->data = $data;
 
@@ -131,7 +132,7 @@ class AdmsEditUsers
         $this->data['nickname'] = $this->dataExitVal['nickname'];
 
         $upUser = new \App\adms\Models\helper\AdmsUpdate();
-        $upUser->exeUpdate("adms_users", $this->data, "WHERE id=:id", "id={$this->data['id']}");
+        $upUser->exeUpdate("adms_users", $this->data, "WHERE id=:id", ['id' => $this->data['id']]);
 
         if ($upUser->getResult()) {
             $_SESSION['msg'] = "<p class='alert-success'>Usuário editado com sucesso!</p>";

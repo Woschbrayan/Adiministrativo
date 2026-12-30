@@ -22,6 +22,21 @@ class ConfigView
      */
     public function __construct(private string $nameView, private array|string|null $data)
     {
+        $this->data = $this->escape($data);
+    }
+
+    /**
+     * Prepara os textos para o HTML. A paginação já é HTML, montado pelo sistema.
+     */
+    private function escape(mixed $value, int|string $key = ''): mixed
+    {
+        if (is_array($value)) {
+            foreach ($value as $name => $item) {
+                $value[$name] = $this->escape($item, $name);
+            }
+            return $value;
+        }
+        return is_string($value) && $key !== 'pagination' ? htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE) : $value;
     }
 
     /**

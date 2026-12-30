@@ -31,7 +31,7 @@ class AddUsers
      */
     public function index(): void
     {
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);        
+        $this->dataForm = \Core\Form::read(['SendAddUser', 'name', 'email', 'user', 'password', 'adms_sits_user_id']);        
 
         if(!empty($this->dataForm['SendAddUser'])){
             //var_dump($this->dataForm);

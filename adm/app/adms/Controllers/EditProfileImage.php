@@ -35,7 +35,7 @@ class EditProfileImage
     public function index(): void
     {
 
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+        $this->dataForm = \Core\Form::read(['SendEditProfImage']);
 
         if (!empty($this->dataForm['SendEditProfImage'])) {
            $this->editProfImage();
@@ -74,7 +74,7 @@ class EditProfileImage
     {
         if (!empty($this->dataForm['SendEditProfImage'])) {
             unset($this->dataForm['SendEditProfImage']);
-            $this->dataForm['new_image'] = $_FILES['new_image'] ? $_FILES['new_image'] : null;
+            $this->dataForm['new_image'] = $_FILES['new_image'] ?? null;
             $editProfImg = new \App\adms\Models\AdmsEditProfileImage();
             $editProfImg->update($this->dataForm);
             if ($editProfImg->getResult()) {

@@ -59,9 +59,9 @@ class AdmsValUserSingleLogin
 
         $valUserSingle = new \App\adms\Models\helper\AdmsRead();
         if(($this->edit == true) and (!empty($this->id))){
-            $valUserSingle->fullRead("SELECT id FROM adms_users WHERE user =:user id <>:id LIMIT :limit", "user={$this->email}&id={$this->id}&limit=1");
+            $valUserSingle->fullRead("SELECT id FROM adms_users WHERE user =:user AND id <>:id LIMIT :limit", ['user' => $this->user, 'id' => $this->id, 'limit' => 1]);
         }else{
-            $valUserSingle->fullRead("SELECT id FROM adms_users WHERE user =:user LIMIT :limit", "user={$this->user}&limit=1");
+            $valUserSingle->fullRead("SELECT id FROM adms_users WHERE user =:user LIMIT :limit", ['user' => $this->user, 'limit' => 1]);
         }
 
         $this->resultBd = $valUserSingle->getResult();

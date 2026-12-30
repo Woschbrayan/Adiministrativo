@@ -49,11 +49,9 @@ class AdmsRead extends AdmsConn
      * 
      * @return void
      */
-    public function exeRead(string $table, string|null $terms = null, string|null $parseString = null): void
+    public function exeRead(string $table, string|null $terms = null, array $params = []): void
     {
-        if (!empty($parseString)) {
-            parse_str($parseString, $this->values);
-        }
+        $this->values = $params;
 
         $this->select = "SELECT * FROM {$table} {$terms}";
         $this->exeInstruction();
@@ -67,12 +65,10 @@ class AdmsRead extends AdmsConn
      * 
      * @return void
      */
-    public function fullRead(string $query, string|null $parseString = null): void
+    public function fullRead(string $query, array $params = []): void
     {
         $this->select = $query;
-        if (!empty($parseString)) {
-            parse_str($parseString, $this->values);
-        }
+        $this->values = $params;
         $this->exeInstruction();
     }
 

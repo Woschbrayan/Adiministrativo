@@ -35,7 +35,7 @@ class EditProfilePassword
     public function index(): void
     {
 
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+        $this->dataForm = \Core\Form::read(['SendEditProfPass', 'password']);
 
         if (!empty($this->dataForm['SendEditProfPass'])) {
            $this->editProfPass();

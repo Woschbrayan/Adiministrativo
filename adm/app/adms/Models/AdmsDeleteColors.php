@@ -44,7 +44,7 @@ class AdmsDeleteColors
 
         if (($this->viewColor()) and ($this->checkColorUsed())) {
             $deleteColor = new \App\adms\Models\helper\AdmsDelete();
-            $deleteColor->exeDelete("adms_colors", "WHERE id =:id", "id={$this->id}");
+            $deleteColor->exeDelete("adms_colors", "WHERE id =:id", ['id' => $this->id]);
 
             if ($deleteColor->getResult()) {
                 $_SESSION['msg'] = "<p class='alert-success'>Cor apagada com sucesso!</p>";
@@ -71,7 +71,7 @@ class AdmsDeleteColors
                             FROM adms_colors                           
                             WHERE id=:id
                             LIMIT :limit",
-            "id={$this->id}&limit=1"
+            ['id' => $this->id, 'limit' => 1]
         );
 
         $this->resultBd = $viewColor->getResult();
@@ -91,7 +91,7 @@ class AdmsDeleteColors
     private function checkColorUsed(): bool
     {
         $viewColorUsed = new \App\adms\Models\helper\AdmsRead();
-        $viewColorUsed->fullRead("SELECT id FROM adms_sits_users WHERE adms_color_id =:adms_color_id LIMIT :limit", "adms_color_id={$this->id}&limit=1");
+        $viewColorUsed->fullRead("SELECT id FROM adms_sits_users WHERE adms_color_id =:adms_color_id LIMIT :limit", ['adms_color_id' => $this->id, 'limit' => 1]);
         if ($viewColorUsed->getResult()) {
             $_SESSION['msg'] = "<p class='alert-danger'>Erro: Cor não pode ser apagada, há situação cadastrada com essa cor!</p>";
             return false;

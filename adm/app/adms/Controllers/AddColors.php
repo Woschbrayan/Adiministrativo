@@ -31,7 +31,7 @@ class AddColors
      */
     public function index(): void
     {
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+        $this->dataForm = \Core\Form::read(['SendAddColor', 'name', 'color']);
 
         if (!empty($this->dataForm['SendAddColor'])) {
             unset($this->dataForm['SendAddColor']);

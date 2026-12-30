@@ -30,7 +30,7 @@ class AdmsDashboard
     }
 
     /**
-     * @return bool Retorna os dados
+     * @return mixed Retorna os dados
      */
     function getResultBd(): array|null
     {

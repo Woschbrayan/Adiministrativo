@@ -30,6 +30,7 @@ if (isset($this->data['form'])) {
         </div>
 
         <form method="POST" action="" id="form-new-user" class="form-login">
+                <?php echo \Core\Form::token(); ?>
 
             <?php
             $name = "";

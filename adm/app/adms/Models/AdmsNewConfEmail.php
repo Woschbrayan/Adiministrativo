@@ -14,6 +14,7 @@ if(!defined('C8L6K7E')){
  */
 class AdmsNewConfEmail 
 {
+    private string $fromEmail;
 
     /** @var array|null $data Recebe as informações do formulário */
     private array|null $data;
@@ -52,7 +53,7 @@ class AdmsNewConfEmail
      * 
      * @return void
      */
-    public function newConfEmail(array $data = null): void
+    public function newConfEmail(array|null $data = null): void
     {
         $this->data = $data;
         $valEmptyField = new \App\adms\Models\helper\AdmsValEmptyField();
@@ -78,7 +79,7 @@ class AdmsNewConfEmail
                                 FROM adms_users
                                 WHERE email=:email
                                 LIMIT :limit",
-            "email={$this->data['email']}&limit=1"
+            ['email' => $this->data['email'], 'limit' => 1]
         );
         $this->resultBd = $newConfEmail->getResult();
         if ($this->resultBd) {
@@ -103,7 +104,7 @@ class AdmsNewConfEmail
             $this->dataSave['modified'] = date("Y-m-d H:i:s");
 
             $upNewConfEmail = new \App\adms\Models\helper\AdmsUpdate();
-            $upNewConfEmail->exeUpdate("adms_users", $this->dataSave, "WHERE id=:id", "id={$this->resultBd[0]['id']}");
+            $upNewConfEmail->exeUpdate("adms_users", $this->dataSave, "WHERE id=:id", ['id' => $this->resultBd[0]['id']]);
 
             if($upNewConfEmail->getResult()){
                 $this->resultBd[0]['conf_email'] = $this->dataSave['conf_email'];

@@ -14,7 +14,7 @@ if(!defined('C8L6K7E')){
                 echo "<a href='" . URLADM . "list-colors/index' class='btn-info'>Listar</a> ";
                 if (!empty($this->data['viewColors'])) {
                     echo "<a href='" . URLADM . "edit-colors/index/" . $this->data['viewColors'][0]['id'] . "' class='btn-warning'>Editar</a> ";
-                    echo "<a href='" . URLADM . "delete-colors/index/" . $this->data['viewColors'][0]['id'] . "' onclick='return confirm(\"Tem certeza que deseja excluir este registro?\")' class='btn-danger'>Apagar</a> ";
+                    echo \Core\Form::deleteButton("delete-colors", $this->data['viewColors'][0]['id'], "btn-danger");
                 }
                 ?>
             </div>

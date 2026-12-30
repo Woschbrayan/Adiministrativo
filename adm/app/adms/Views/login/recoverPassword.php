@@ -31,6 +31,7 @@ if (isset($this->data['form'])) {
         </div>
 
         <form method="POST" action="" id="form-recover-pass" class="form-login">
+                <?php echo \Core\Form::token(); ?>
 
         <?php
             $email = "";

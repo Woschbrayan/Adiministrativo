@@ -37,6 +37,7 @@ if (isset($this->data['form'][0])) {
 
         <div class="content-adm-alert">
             <form method="POST" action="" id="form-edit-profile" class="form-adm">
+                <?php echo \Core\Form::token(); ?>
 
                 <div class="row-input">
                     <div class="column">

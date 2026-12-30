@@ -79,7 +79,11 @@ class CarregarPgAdm
     {
         $this->listPgPublic = ["Login", "Erro", "Logout", "NewUser", "ConfEmail", "NewConfEmail", "RecoverPassword", "UpdatePassword"];
 
-        if (in_array($this->urlController, $this->listPgPublic)) {
+        if (($this->urlController === "NewUser") and (!ALLOWREGISTER)) {
+            $_SESSION['msg'] = "<p class='alert-danger'>Erro: O cadastro está desativado, fale com o administrador!</p>";
+            header("Location: " . URLADM . "login/index");
+            exit;
+        } elseif (in_array($this->urlController, $this->listPgPublic)) {
             $this->classLoad = "\\App\\adms\\Controllers\\" . $this->urlController;
         } else {
             $this->pgPrivate();
@@ -99,6 +103,7 @@ class CarregarPgAdm
             $_SESSION['msg'] = "<p class='alert-danger'>Erro: Página não encontrada!</p>";
             $urlRedirect = URLADM . "login/index";
             header("Location: $urlRedirect");
+            exit;
         }
     }
 
@@ -115,6 +120,7 @@ class CarregarPgAdm
             $_SESSION['msg'] = "<p class='alert-danger'>Erro: Para acessar a página realize o login!</p>";
             $urlRedirect = URLADM . "login/index";
             header("Location: $urlRedirect");
+            exit;
         }
     }
 

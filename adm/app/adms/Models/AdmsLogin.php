@@ -42,12 +42,12 @@ class AdmsLogin
      * 
      * @return void
      */
-    public function login(array $data = null): void
+    public function login(array|null $data = null): void
     {
         $this->data = $data;
 
         $viewUser = new \App\adms\Models\helper\AdmsRead();
-        $viewUser->fullRead("SELECT id, name, nickname, email, password, image, adms_sits_user_id FROM adms_users WHERE user =:user OR email =:email LIMIT :limit", "user={$this->data['user']}&email={$this->data['user']}&limit=1");
+        $viewUser->fullRead("SELECT id, name, nickname, email, password, image, adms_sits_user_id FROM adms_users WHERE user =:user OR email =:email LIMIT :limit", ['user' => $this->data['user'], 'email' => $this->data['user'], 'limit' => 1]);
 
         $this->resultBd = $viewUser->getResult();
         if ($this->resultBd) {
@@ -96,6 +96,7 @@ class AdmsLogin
     private function valPassword(): void
     {
         if (password_verify($this->data['password'], $this->resultBd[0]['password'])) {
+            session_regenerate_id(true);
             $_SESSION['user_id'] = $this->resultBd[0]['id'];
             $_SESSION['user_name'] = $this->resultBd[0]['name'];
             $_SESSION['user_nickname'] = $this->resultBd[0]['nickname'];

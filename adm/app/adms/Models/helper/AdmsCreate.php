@@ -39,7 +39,7 @@ class AdmsCreate extends AdmsConn
      * Retornar o status do cadastro, retorna o último id quando cadatrar com sucesso e null quando houver erro
      * @return string|null Retorna o último id inserido
      */
-    function getResult():string
+    function getResult(): string|null
     {
         return $this->result;
     }

@@ -1,0 +1,4 @@
+/adm/vendor/
+/adm/app/adms/assets/image/users/*/
+/adm/.phpunit.cache/
+.DS_Store

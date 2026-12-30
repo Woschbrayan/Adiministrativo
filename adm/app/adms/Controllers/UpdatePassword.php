@@ -38,7 +38,7 @@ class UpdatePassword
     {
 
         $this->key = filter_input(INPUT_GET, "key", FILTER_DEFAULT);
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+        $this->dataForm = \Core\Form::read(['SendUpPass', 'password']);
 
         if ((!empty($this->key)) and (empty($this->dataForm['SendUpPass']))) {
             $this->validateKey();

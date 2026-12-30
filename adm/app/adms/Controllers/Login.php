@@ -35,7 +35,7 @@ class Login
     public function index(): void
     {
 
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);        
+        $this->dataForm = \Core\Form::read(['SendLogin', 'user', 'password']);        
 
         if(!empty($this->dataForm['SendLogin'])){
             $valLogin = new \App\adms\Models\AdmsLogin();

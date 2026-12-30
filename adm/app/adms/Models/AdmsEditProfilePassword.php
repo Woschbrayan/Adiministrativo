@@ -14,6 +14,7 @@ if(!defined('C8L6K7E')){
  */
 class AdmsEditProfilePassword
 {
+    private array|null $data;
 
     /** @var bool $result Recebe true quando executar o processo com sucesso e false quando houver erro */
     private bool $result = false;
@@ -30,7 +31,7 @@ class AdmsEditProfilePassword
     }
 
     /**
-     * @return bool Retorna os detalhes do registro
+     * @return mixed Retorna os detalhes do registro
      */
     function getResultBd(): array|null
     {
@@ -51,7 +52,7 @@ class AdmsEditProfilePassword
                             FROM adms_users
                             WHERE id=:id
                             LIMIT :limit",
-            "id=" . $_SESSION['user_id'] . "&limit=1"
+            ['id' => $_SESSION['user_id'], 'limit' => 1]
         );
 
         $this->resultBd = $viewUser->getResult();
@@ -70,7 +71,7 @@ class AdmsEditProfilePassword
      * @param array|null $data
      * @return void
      */
-    public function update(array $data = null): void
+    public function update(array|null $data = null): void
     {
         $this->data = $data;
 
@@ -110,7 +111,7 @@ class AdmsEditProfilePassword
         $this->data['modified'] = date("Y-m-d H:i:s");
 
         $upUser = new \App\adms\Models\helper\AdmsUpdate();
-        $upUser->exeUpdate("adms_users", $this->data, "WHERE id=:id", "id=" . $_SESSION['user_id']);
+        $upUser->exeUpdate("adms_users", $this->data, "WHERE id=:id", ['id' => $_SESSION['user_id']]);
 
         if ($upUser->getResult()) {
             $_SESSION['msg'] = "<p class='alert-success'>Senha editada com sucesso!</p>";

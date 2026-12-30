@@ -1,6 +1,11 @@
 <?php
 
-session_start();
+session_start([
+    'cookie_httponly' => true,
+    'cookie_samesite' => 'Lax',
+    'cookie_secure' => !empty($_SERVER['HTTPS']),
+    'use_strict_mode' => true,
+]);
 ob_start();
 
 define('C8L6K7E', true);

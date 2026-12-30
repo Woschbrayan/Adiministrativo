@@ -29,7 +29,8 @@ if (isset($this->data['form'])) {
 
         </div>
 
-        <form method="POST" action="" id="form-update-pass" class="form-login">           
+        <form method="POST" action="" id="form-update-pass" class="form-login">
+                <?php echo \Core\Form::token(); ?>           
 
             <?php
             $password = "";

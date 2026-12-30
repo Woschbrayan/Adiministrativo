@@ -38,11 +38,7 @@ abstract class AdmsConn
     protected function connectDb(): object
     {
         try {
-            //Conexao com a porta
-            //$this->connect = new PDO("mysql:host={$this->host};port={$this->port};dbname=" . $this->dbname, $this->user, $this->pass);
-
-            //Conexao sem a porta
-            $this->connect = new PDO("mysql:host={$this->host};dbname=" . $this->dbname, $this->user, $this->pass);
+            $this->connect = new PDO("mysql:host={$this->host};port={$this->port};dbname={$this->dbname};charset=utf8mb4", $this->user, $this->pass);
 
             return $this->connect;
         } catch (PDOException $err) {

@@ -32,7 +32,7 @@ class RecoverPassword
      */
     public function index(): void
     {
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+        $this->dataForm = \Core\Form::read(['SendRecoverPass', 'email']);
         if (!empty($this->dataForm['SendRecoverPass'])) {
             unset($this->dataForm['SendRecoverPass']);
             $recoverPass = new \App\adms\Models\AdmsRecoverPassword();

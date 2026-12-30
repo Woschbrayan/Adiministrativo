@@ -36,7 +36,7 @@ class AdmsEditConfEmails
     }
 
     /**
-     * @return bool Retorna os detalhes do registro
+     * @return mixed Retorna os detalhes do registro
      */
     function getResultBd(): array|null
     {
@@ -56,7 +56,7 @@ class AdmsEditConfEmails
         $viewConfEmails->fullRead("SELECT id, title, name, email, host, username, smtpsecure, port
             FROM adms_confs_emails
             WHERE id=:id
-            LIMIT :limit", "id={$this->id}&limit=1");
+            LIMIT :limit", ['id' => $this->id, 'limit' => 1]);
 
         $this->resultBd = $viewConfEmails->getResult();
         if ($this->resultBd) {
@@ -74,7 +74,7 @@ class AdmsEditConfEmails
      * @param array|null $data
      * @return void
      */
-    public function update(array $data = null): void
+    public function update(array|null $data = null): void
     {
         $this->data = $data;
 
@@ -96,7 +96,7 @@ class AdmsEditConfEmails
         $this->data['modified'] = date("Y-m-d H:i:s");
         
         $upConfEmails = new \App\adms\Models\helper\AdmsUpdate();
-        $upConfEmails->exeUpdate("adms_confs_emails", $this->data, "WHERE id=:id", "id={$this->data['id']}");
+        $upConfEmails->exeUpdate("adms_confs_emails", $this->data, "WHERE id=:id", ['id' => $this->data['id']]);
 
         if ($upConfEmails->getResult()) {
             $_SESSION['msg'] = "<p class='alert-success'>Configuração de email editada com sucesso!</p>";

@@ -33,6 +33,7 @@ if (isset($this->data['form'])) {
 
         <div class="content-adm">
             <form method="POST" action="" id="form-add-sit-user" class="form-adm">
+                <?php echo \Core\Form::token(); ?>
                 <div class="row-input">
                     <div class="column">
                         <?php

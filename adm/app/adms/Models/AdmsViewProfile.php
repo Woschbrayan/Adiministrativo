@@ -30,7 +30,7 @@ class AdmsViewProfile
     }
 
     /**
-     * @return bool Retorna os detalhes do registro
+     * @return mixed Retorna os detalhes do registro
      */
     function getResultBd(): array|null
     {
@@ -50,7 +50,7 @@ class AdmsViewProfile
         $viewUser->fullRead("SELECT name, nickname, email, image 
                             FROM adms_users
                             WHERE id=:id
-                            LIMIT :limit", "id=" . $_SESSION['user_id'] . "&limit=1");
+                            LIMIT :limit", ['id' => $_SESSION['user_id'], 'limit' => 1]);
 
         $this->resultBd = $viewUser->getResult();
         if ($this->resultBd) {
