@@ -14,6 +14,11 @@ if(!defined('C8L6K7E')){
  */
 class AdmsEditProfileImage
 {
+    private array|null $data;
+    private array|null $dataImagem;
+    private string $delImg;
+    private string $directory;
+    private string $nameImg;
 
     /** @var bool $result Recebe true quando executar o processo com sucesso e false quando houver erro */
     private bool $result = false;
@@ -30,7 +35,7 @@ class AdmsEditProfileImage
     }
 
     /**
-     * @return bool Retorna os detalhes do registro
+     * @return mixed Retorna os detalhes do registro
      */
     function getResultBd(): array|null
     {
@@ -50,7 +55,7 @@ class AdmsEditProfileImage
                             FROM adms_users
                             WHERE id=:id
                             LIMIT :limit",
-            "id=" . $_SESSION['user_id'] . "&limit=1"
+            ['id' => $_SESSION['user_id'], 'limit' => 1]
         );
 
         $this->resultBd = $viewUser->getResult();
@@ -72,7 +77,7 @@ class AdmsEditProfileImage
      * @param array|null $data
      * @return void
      */
-    public function update(array $data = null): void
+    public function update(array|null $data = null): void
     {
         $this->data = $data;
 
@@ -101,6 +106,7 @@ class AdmsEditProfileImage
      */
     private function valInput(): void
     {
+        $this->dataImagem['type'] = is_uploaded_file($this->dataImagem['tmp_name']) ? (string) mime_content_type($this->dataImagem['tmp_name']) : '';
         $valExtImg = new \App\adms\Models\helper\AdmsValExtImg();
         $valExtImg->validateExtImg($this->dataImagem['type']);
         if (($this->viewProfile()) and ($valExtImg->getResult())) {
@@ -118,8 +124,7 @@ class AdmsEditProfileImage
      */
     private function upload(): void
     {
-        $slugImg = new \App\adms\Models\helper\AdmsSlug();
-        $this->nameImg = $slugImg->slug($this->dataImagem['name']);
+        $this->nameImg = bin2hex(random_bytes(16)) . ($this->dataImagem['type'] === 'image/png' ? '.png' : '.jpg');
 
         $this->directory = "app/adms/assets/image/users/" . $_SESSION['user_id'] . "/";
 
@@ -145,7 +150,7 @@ class AdmsEditProfileImage
         $this->data['modified'] = date("Y-m-d H:i:s");
 
         $upUser = new \App\adms\Models\helper\AdmsUpdate();
-        $upUser->exeUpdate("adms_users", $this->data, "WHERE id=:id", "id=" . $_SESSION['user_id']);
+        $upUser->exeUpdate("adms_users", $this->data, "WHERE id=:id", ['id' => $_SESSION['user_id']]);
 
         if ($upUser->getResult()) {
             $_SESSION['user_image'] = $this->nameImg;

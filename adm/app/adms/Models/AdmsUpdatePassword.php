@@ -51,9 +51,10 @@ class AdmsUpdatePassword
         $viewKeyUpPass->fullRead("SELECT id
                                 FROM adms_users
                                 WHERE recover_password=:recover_password
-                                LIMIT :limit", "recover_password={$this->key}&limit=1");
+                                LIMIT :limit", ['recover_password' => $this->key, 'limit' => 1]);
         $this->resultBd = $viewKeyUpPass->getResult();
-        if ($this->resultBd) {
+        // O prazo faz parte da chave gerada pelo sistema.
+        if (($this->resultBd) and ((int) substr(strrchr($this->key, "-") ?: "-0", 1) > time())) {
             $this->result = true;
             return true;
         } else {
@@ -69,7 +70,7 @@ class AdmsUpdatePassword
      * @param array|null $data
      * @return void
      */
-    public function editPassword(array $data = null): void
+    public function editPassword(array|null $data = null): void
     {
         $this->data = $data;
         $valEmptyField = new \App\adms\Models\helper\AdmsValEmptyField();
@@ -115,7 +116,7 @@ class AdmsUpdatePassword
         $this->dataSave['modified'] = date("Y-m-d H:i:s");
 
         $upPassword = new \App\adms\Models\helper\AdmsUpdate();
-        $upPassword->exeUpdate("adms_users", $this->dataSave, "WHERE id=:id", "id={$this->resultBd[0]['id']}");
+        $upPassword->exeUpdate("adms_users", $this->dataSave, "WHERE id=:id", ['id' => $this->resultBd[0]['id']]);
         if($upPassword->getResult()){
             $_SESSION['msg'] = "<p class='alert-success'>Senha atualizada com sucesso!</p>";
             $this->result = true;

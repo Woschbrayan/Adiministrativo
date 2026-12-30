@@ -29,7 +29,7 @@ class DeleteConfEmails
     public function index(int|string|null $id = null): void
     {
 
-        if (!empty($id)) {
+        if ((!empty($id)) and ($_SERVER['REQUEST_METHOD'] === 'POST')) {
             $this->id = (int) $id;
             $deleteConfEmails = new \App\adms\Models\AdmsDeleteConfEmails();
             $deleteConfEmails->deleteConfEmails($this->id);            

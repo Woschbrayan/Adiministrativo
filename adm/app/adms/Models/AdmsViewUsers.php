@@ -33,7 +33,7 @@ class AdmsViewUsers
     }
 
     /**
-     * @return bool Retorna os detalhes do registro
+     * @return mixed Retorna os detalhes do registro
      */
     function getResultBd(): array|null
     {
@@ -59,7 +59,7 @@ class AdmsViewUsers
                             INNER JOIN adms_sits_users AS sit ON sit.id=usr.adms_sits_user_id
                             INNER JOIN adms_colors AS col ON col.id=sit.adms_color_id
                             WHERE usr.id=:id
-                            LIMIT :limit", "id={$this->id}&limit=1");
+                            LIMIT :limit", ['id' => $this->id, 'limit' => 1]);
 
         $this->resultBd = $viewUser->getResult();        
         if ($this->resultBd) {

@@ -44,7 +44,7 @@ class AdmsDeleteConfEmails
 
         if ($this->viewConfEmails()) {
             $deleteConfEmails = new \App\adms\Models\helper\AdmsDelete();
-            $deleteConfEmails->exeDelete("adms_confs_emails", "WHERE id =:id", "id={$this->id}");
+            $deleteConfEmails->exeDelete("adms_confs_emails", "WHERE id =:id", ['id' => $this->id]);
 
             if ($deleteConfEmails->getResult()) {
                 $_SESSION['msg'] = "<p class='alert-success'>Configuração de email apagada com sucesso!</p>";
@@ -67,7 +67,7 @@ class AdmsDeleteConfEmails
     {
 
         $viewConfEmails = new \App\adms\Models\helper\AdmsRead();
-        $viewConfEmails->fullRead("SELECT id FROM adms_confs_emails WHERE id=:id LIMIT :limit", "id={$this->id}&limit=1");
+        $viewConfEmails->fullRead("SELECT id FROM adms_confs_emails WHERE id=:id LIMIT :limit", ['id' => $this->id, 'limit' => 1]);
 
         $this->resultBd = $viewConfEmails->getResult();
         if ($this->resultBd) {

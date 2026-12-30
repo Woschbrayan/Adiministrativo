@@ -35,7 +35,7 @@ class EditUsersImage
      */
     public function index(int|string|null $id = null): void
     {
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+        $this->dataForm = \Core\Form::read(['SendEditUserImage', 'id']);
 
         if ((!empty($id)) and (empty($this->dataForm['SendEditUserImage']))) {
             $this->id = (int) $id;
@@ -76,7 +76,7 @@ class EditUsersImage
     {
         if (!empty($this->dataForm['SendEditUserImage'])) {
             unset($this->dataForm['SendEditUserImage']);
-            $this->dataForm['new_image'] = $_FILES['new_image'] ? $_FILES['new_image'] : null;
+            $this->dataForm['new_image'] = $_FILES['new_image'] ?? null;
             $editUserImage = new \App\adms\Models\AdmsEditUsersImage();
             $editUserImage->update($this->dataForm);
             if ($editUserImage->getResult()) {

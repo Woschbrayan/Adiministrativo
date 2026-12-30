@@ -29,7 +29,7 @@ class DeleteColors
     public function index(int|string|null $id = null): void
     {
 
-        if (!empty($id)) {
+        if ((!empty($id)) and ($_SERVER['REQUEST_METHOD'] === 'POST')) {
             $this->id = (int) $id;
             $deleteColor = new \App\adms\Models\AdmsDeleteColors();
             $deleteColor->deleteColor($this->id);            

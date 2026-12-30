@@ -14,6 +14,7 @@ if(!defined('C8L6K7E')){
  */
 class AdmsRecoverPassword
 {
+    private string $fromEmail;
 
     /** @var array|null $data Recebe as informações do formulário */
     private array|null $data;
@@ -52,7 +53,7 @@ class AdmsRecoverPassword
      * 
      * @return void
      */
-    public function recoverPassword(array $data = null): void
+    public function recoverPassword(array|null $data = null): void
     {
         $this->data = $data;
         $valEmptyField = new \App\adms\Models\helper\AdmsValEmptyField();
@@ -76,7 +77,7 @@ class AdmsRecoverPassword
                                     FROM adms_users
                                     WHERE email=:email
                                     LIMIT :limit",
-                                    "email={$this->data['email']}&limit=1");
+                                    ['email' => $this->data['email'], 'limit' => 1]);
         $this->resultBd = $newConfEmail->getResult();
         if ($this->resultBd) {
             $this->valConfEmail();
@@ -94,11 +95,11 @@ class AdmsRecoverPassword
      */
     private function valConfEmail(): void
     {
-            $this->dataSave['recover_password'] = password_hash(date("Y-m-d H:i:s") . $this->resultBd[0]['id'], PASSWORD_DEFAULT);            
+            $this->dataSave['recover_password'] = bin2hex(random_bytes(32)) . '-' . (time() + 3600);            
             $this->dataSave['modified'] = date("Y-m-d H:i:s");
 
             $upNewConfEmail = new \App\adms\Models\helper\AdmsUpdate();
-            $upNewConfEmail->exeUpdate("adms_users", $this->dataSave, "WHERE id=:id", "id={$this->resultBd[0]['id']}");
+            $upNewConfEmail->exeUpdate("adms_users", $this->dataSave, "WHERE id=:id", ['id' => $this->resultBd[0]['id']]);
 
             if($upNewConfEmail->getResult()){
                 $this->resultBd[0]['recover_password'] = $this->dataSave['recover_password'];

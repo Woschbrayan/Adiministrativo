@@ -29,7 +29,8 @@ if (isset($this->data['form'])) {
                 
             </div>
 
-        <form method="POST" action="" id="form-new-conf-email" class="form-login">            
+        <form method="POST" action="" id="form-new-conf-email" class="form-login">
+                <?php echo \Core\Form::token(); ?>            
 
             <?php
             $email = "";

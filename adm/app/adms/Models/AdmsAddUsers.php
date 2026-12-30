@@ -41,7 +41,7 @@ class AdmsAddUsers
      * 
      * @return void
      */
-    public function create(array $data = null)
+    public function create(array|null $data = null)
     {
         $this->data = $data;
 

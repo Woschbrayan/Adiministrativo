@@ -16,7 +16,7 @@ if(!defined('C8L6K7E')){
                     echo "<a href='" . URLADM . "edit-users/index/" . $this->data['viewUser'][0]['id'] . "' class='btn-warning'>Editar</a> ";
                     echo "<a href='" . URLADM . "edit-users-password/index/" . $this->data['viewUser'][0]['id'] . "' class='btn-warning'>Editar Senha</a> ";
                     echo "<a href='" . URLADM . "edit-users-image/index/" . $this->data['viewUser'][0]['id'] . "' class='btn-warning'>Editar Imagem</a> ";
-                    echo "<a href='" . URLADM . "delete-users/index/" . $this->data['viewUser'][0]['id'] . "' onclick='return confirm(\"Tem certeza que deseja excluir este registro?\")' class='btn-danger'>Apagar</a> ";
+                    echo \Core\Form::deleteButton("delete-users", $this->data['viewUser'][0]['id'], "btn-danger");
                 }
                 ?>
             </div>

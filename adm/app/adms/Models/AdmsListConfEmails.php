@@ -39,7 +39,7 @@ class AdmsListConfEmails
     }
 
     /**
-     * @return bool Retorna os registros do BD
+     * @return mixed Retorna os registros do BD
      */
     function getResultBd(): array|null
     {
@@ -47,7 +47,7 @@ class AdmsListConfEmails
     }
 
     /**
-     * @return bool Retorna a paginação
+     * @return mixed Retorna a paginação
      */
     function getResultPg(): string|null
     {
@@ -60,7 +60,7 @@ class AdmsListConfEmails
      * @param integer|null $page
      * @return void
      */
-    public function listConfEmails(int $page = null):void
+    public function listConfEmails(?int $page = null):void
     {
         $this->page = (int) $page ? $page : 1;
 
@@ -73,7 +73,7 @@ class AdmsListConfEmails
         $listConfEmails->fullRead("SELECT id, title, name, email
                 FROM adms_confs_emails
                 ORDER BY id DESC
-                LIMIT :limit OFFSET :offset", "limit={$this->limitResult}&offset={$pagination->getOffset()}");
+                LIMIT :limit OFFSET :offset", ['limit' => $this->limitResult, 'offset' => $pagination->getOffset()]);
 
         $this->resultBd = $listConfEmails->getResult();        
         if($this->resultBd){

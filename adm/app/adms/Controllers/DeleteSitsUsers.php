@@ -29,7 +29,7 @@ class DeleteSitsUsers
     public function index(int|string|null $id = null): void
     {
 
-        if (!empty($id)) {
+        if ((!empty($id)) and ($_SERVER['REQUEST_METHOD'] === 'POST')) {
             $this->id = (int) $id;
             $deleteSitUser = new \App\adms\Models\AdmsDeleteSitsUsers();
             $deleteSitUser->deleteSitUser($this->id);            

@@ -14,6 +14,7 @@ if(!defined('C8L6K7E')){
  */
 class AdmsEditSitsUsers
 {
+    private array $listRegistryAdd;
 
     /** @var bool $result Recebe true quando executar o processo com sucesso e false quando houver erro */
     private bool $result = false;
@@ -34,7 +35,7 @@ class AdmsEditSitsUsers
     }
 
     /**
-     * @return bool Retorna os detalhes do registro
+     * @return mixed Retorna os detalhes do registro
      */
     function getResultBd(): array|null
     {
@@ -56,7 +57,7 @@ class AdmsEditSitsUsers
                             FROM adms_sits_users
                             WHERE id=:id
                             LIMIT :limit",
-            "id={$this->id}&limit=1"
+            ['id' => $this->id, 'limit' => 1]
         );
 
         $this->resultBd = $viewUser->getResult();
@@ -75,7 +76,7 @@ class AdmsEditSitsUsers
      * @param array|null $data
      * @return void
      */
-    public function update(array $data = null): void
+    public function update(array|null $data = null): void
     {
         $this->data = $data;
 
@@ -97,7 +98,7 @@ class AdmsEditSitsUsers
         $this->data['modified'] = date("Y-m-d H:i:s");
 
         $upSitUser = new \App\adms\Models\helper\AdmsUpdate();
-        $upSitUser->exeUpdate("adms_sits_users", $this->data, "WHERE id=:id", "id={$this->data['id']}");
+        $upSitUser->exeUpdate("adms_sits_users", $this->data, "WHERE id=:id", ['id' => $this->data['id']]);
 
         if ($upSitUser->getResult()) {
             $_SESSION['msg'] = "<p class='alert-success'>Situação editada com sucesso!</p>";

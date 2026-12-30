@@ -35,7 +35,7 @@ class EditConfEmails
      */
     public function index(int|string|null $id = null): void
     {
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);
+        $this->dataForm = \Core\Form::read(['SendEditConfEmails', 'id', 'title', 'name', 'email', 'host', 'username', 'smtpsecure', 'port']);
 
         if ((!empty($id)) and (empty($this->dataForm['SendEditConfEmails']))) {
             $this->id = (int) $id;

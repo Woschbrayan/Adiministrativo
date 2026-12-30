@@ -50,7 +50,7 @@ class AdmsDeleteUsers
 
         if($this->viewUser()){
             $deleteUser = new \App\adms\Models\helper\AdmsDelete();
-            $deleteUser->exeDelete("adms_users", "WHERE id =:id", "id={$this->id}");
+            $deleteUser->exeDelete("adms_users", "WHERE id =:id", ['id' => $this->id]);
     
             if ($deleteUser->getResult()) {
                 $this->deleteImg();
@@ -80,7 +80,7 @@ class AdmsDeleteUsers
                             FROM adms_users                           
                             WHERE id=:id
                             LIMIT :limit",
-            "id={$this->id}&limit=1"
+            ['id' => $this->id, 'limit' => 1]
         );
 
         $this->resultBd = $viewUser->getResult();

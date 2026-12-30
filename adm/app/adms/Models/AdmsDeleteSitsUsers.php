@@ -44,7 +44,7 @@ class AdmsDeleteSitsUsers
 
         if(($this->viewSitUser()) and ($this->checkStatusUsed())){
             $deleteUser = new \App\adms\Models\helper\AdmsDelete();
-            $deleteUser->exeDelete("adms_sits_users", "WHERE id =:id", "id={$this->id}");
+            $deleteUser->exeDelete("adms_sits_users", "WHERE id =:id", ['id' => $this->id]);
     
             if ($deleteUser->getResult()) {
                 $_SESSION['msg'] = "<p class='alert-success'>Situação apagada com sucesso!</p>";
@@ -72,7 +72,7 @@ class AdmsDeleteSitsUsers
                             FROM adms_sits_users                           
                             WHERE id=:id
                             LIMIT :limit",
-            "id={$this->id}&limit=1"
+            ['id' => $this->id, 'limit' => 1]
         );
 
         $this->resultBd = $viewSitUser->getResult();
@@ -92,7 +92,7 @@ class AdmsDeleteSitsUsers
     private function checkStatusUsed(): bool
     {
         $viewUserAdd = new \App\adms\Models\helper\AdmsRead();
-        $viewUserAdd->fullRead("SELECT id FROM adms_users WHERE adms_sits_user_id =:adms_sits_user_id LIMIT :limit", "adms_sits_user_id={$this->id}&limit=1");
+        $viewUserAdd->fullRead("SELECT id FROM adms_users WHERE adms_sits_user_id =:adms_sits_user_id LIMIT :limit", ['adms_sits_user_id' => $this->id, 'limit' => 1]);
         if($viewUserAdd->getResult()){
             $_SESSION['msg'] = "<p class='alert-warning'>Erro: Situação não pode ser apagada, há usuários cadastrados com essa situação!</p>";
             return false;

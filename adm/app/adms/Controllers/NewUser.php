@@ -32,7 +32,7 @@ class NewUser
     public function index(): void
     {
 
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);        
+        $this->dataForm = \Core\Form::read(['SendNewUser', 'name', 'email', 'password']);        
 
         if(!empty($this->dataForm['SendNewUser'])){
             //var_dump($this->dataForm);

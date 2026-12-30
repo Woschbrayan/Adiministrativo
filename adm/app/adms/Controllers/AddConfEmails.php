@@ -31,7 +31,7 @@ class AddConfEmails
      */
     public function index(): void
     {
-        $this->dataForm = filter_input_array(INPUT_POST, FILTER_DEFAULT);        
+        $this->dataForm = \Core\Form::read(['SendAddConfEmails', 'title', 'name', 'email', 'host', 'username', 'password', 'smtpsecure', 'port']);        
 
         if(!empty($this->dataForm['SendAddConfEmails'])){
             //var_dump($this->dataForm);

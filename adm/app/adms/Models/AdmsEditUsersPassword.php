@@ -39,7 +39,7 @@ class AdmsEditUsersPassword
     }
 
     /**
-     * @return bool Retorna os detalhes do registro
+     * @return mixed Retorna os detalhes do registro
      */
     function getResultBd(): array|null
     {
@@ -59,7 +59,7 @@ class AdmsEditUsersPassword
         $viewUser->fullRead("SELECT id
                             FROM adms_users
                             WHERE id=:id
-                            LIMIT :limit","id={$this->id}&limit=1");
+                            LIMIT :limit",['id' => $this->id, 'limit' => 1]);
 
         $this->resultBd = $viewUser->getResult();
         if ($this->resultBd) {
@@ -77,7 +77,7 @@ class AdmsEditUsersPassword
      * @param array|null $data
      * @return void
      */
-    public function update(array $data = null): void
+    public function update(array|null $data = null): void
     {
         $this->data = $data;
 
@@ -120,7 +120,7 @@ class AdmsEditUsersPassword
         $this->data['modified'] = date("Y-m-d H:i:s");
 
         $upUser = new \App\adms\Models\helper\AdmsUpdate();
-        $upUser->exeUpdate("adms_users", $this->data, "WHERE id=:id", "id={$this->data['id']}");
+        $upUser->exeUpdate("adms_users", $this->data, "WHERE id=:id", ['id' => $this->data['id']]);
 
         if ($upUser->getResult()) {
             $_SESSION['msg'] = "<p class='alert-success'>A senha do usuário editada com sucesso!</p>";

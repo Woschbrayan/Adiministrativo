@@ -52,7 +52,7 @@ if (!defined('C8L6K7E')) {
                                     <?php
                                     echo "<a href='" . URLADM . "view-conf-emails/index/$id'>Visualizar</a>";
                                     echo "<a href='" . URLADM . "edit-conf-emails/index/$id'>Editar</a>";
-                                    echo "<a href='" . URLADM . "delete-conf-emails/index/$id' onclick='return confirm(\"Tem certeza que deseja excluir este registro?\")'>Apagar</a>";
+                                    echo \Core\Form::deleteButton("delete-conf-emails", $id);
                                     ?>
                                 </div>
                             </div>

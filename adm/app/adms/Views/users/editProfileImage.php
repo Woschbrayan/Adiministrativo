@@ -37,6 +37,7 @@ if (isset($this->data['form'][0])) {
 
         <div class="content-adm">
             <form method="POST" action="" id="form-edit-prof-img" class="form-adm" enctype="multipart/form-data">
+                <?php echo \Core\Form::token(); ?>
 
                 <div class="row-input">
                     <div class="column">

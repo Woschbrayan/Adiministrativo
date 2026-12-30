@@ -40,6 +40,7 @@ if (isset($this->data['form'][0])) {
 
         <div class="content-adm">
             <form method="POST" action="" id="form-edit-user" class="form-adm">
+                <?php echo \Core\Form::token(); ?>
                 <?php
                 $id = "";
                 if (isset($valorForm['id'])) {

@@ -23,7 +23,7 @@ class AdmsPagination
     /** @var string $query Recebe a query que será feita a paginação*/
     private string $query;
     /** @var string|null $parseString Recebe a parseString*/
-    private string|null $parseString;
+    private array $params;
     /** @var array $resultBd Recebe o resultado que vem do banco de dados*/
     private array $resultBd;
     /** @var string|null $result Recebe o resultado TRUE ou FALSE*/
@@ -82,12 +82,12 @@ class AdmsPagination
      * @param string|null|null $parseString
      * @return void
      */
-    public function pagination(string $query, string|null $parseString = null): void
+    public function pagination(string $query, array $params = []): void
     {
         $this->query = (string) $query;
-        $this->parseString = (string) $parseString;
+        $this->params = $params;
         $count = new \App\adms\Models\helper\AdmsRead();
-        $count->fullRead($this->query, $this->parseString);
+        $count->fullRead($this->query, $this->params);
         $this->resultBd = $count->getResult();
         $this->pageInstruction();
     }

@@ -48,7 +48,7 @@ class AdmsConfEmail
             $viewKeyConfEmail->fullRead("SELECT id 
                                         FROM adms_users 
                                         WHERE conf_email =:conf_email 
-                                        LIMIT :limit", "conf_email={$this->key}&limit=1");
+                                        LIMIT :limit", ['conf_email' => $this->key, 'limit' => 1]);
             $this->resultBd = $viewKeyConfEmail->getResult();
             if ($this->resultBd) {
                 $this->updateSitUser();
@@ -73,7 +73,7 @@ class AdmsConfEmail
         $this->dataSave['modified'] = date("Y-m-d H:i:s");
 
         $upConfEmail = new \App\adms\Models\helper\AdmsUpdate();
-        $upConfEmail->exeUpdate("adms_users", $this->dataSave, "WHERE id=:id", "id={$this->resultBd[0]['id']}");
+        $upConfEmail->exeUpdate("adms_users", $this->dataSave, "WHERE id=:id", ['id' => $this->resultBd[0]['id']]);
 
         if ($upConfEmail->getResult()) {
             $_SESSION['msg'] = "<p class='alert-success'>E-mail ativado com sucesso!</p>";

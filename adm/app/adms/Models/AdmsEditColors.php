@@ -36,7 +36,7 @@ class AdmsEditColors
     }
 
     /**
-     * @return bool Retorna os detalhes do registro
+     * @return mixed Retorna os detalhes do registro
      */
     function getResultBd(): array|null
     {
@@ -58,7 +58,7 @@ class AdmsEditColors
                             FROM adms_colors
                             WHERE id=:id
                             LIMIT :limit",
-            "id={$this->id}&limit=1"
+            ['id' => $this->id, 'limit' => 1]
         );
 
         $this->resultBd = $viewUser->getResult();
@@ -77,7 +77,7 @@ class AdmsEditColors
      * @param array|null $data
      * @return void
      */
-    public function update(array $data = null): void
+    public function update(array|null $data = null): void
     {
         $this->data = $data;
 
@@ -99,7 +99,7 @@ class AdmsEditColors
         $this->data['modified'] = date("Y-m-d H:i:s");
 
         $upColor = new \App\adms\Models\helper\AdmsUpdate();
-        $upColor->exeUpdate("adms_colors", $this->data, "WHERE id=:id", "id={$this->data['id']}");
+        $upColor->exeUpdate("adms_colors", $this->data, "WHERE id=:id", ['id' => $this->data['id']]);
 
         if ($upColor->getResult()) {
             $_SESSION['msg'] = "<p class='alert-success'>Cor editada com sucesso!</p>";

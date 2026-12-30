@@ -24,7 +24,7 @@ if (isset($this->data['form'][0])) {
                 if (isset($valorForm['id'])) {
                     echo "<a href='" . URLADM . "view-conf-emails/index/" . $valorForm['id'] . "' class='btn-primary'>Visualizar</a> ";
                     echo "<a href='" . URLADM . "edit-conf-emails-password/index/" . $valorForm['id'] . "' class='btn-warning'>Editar Senha</a> ";
-                    echo "<a href='" . URLADM . "delete-conf-emails/index/" . $valorForm['id'] . "' onclick='return confirm(\"Tem certeza que deseja excluir este registro?\")' class='btn-danger'>Apagar</a> ";
+                    echo \Core\Form::deleteButton("delete-conf-emails", $valorForm['id'], "btn-danger");
                 }
                 ?>
             </div>
@@ -42,6 +42,7 @@ if (isset($this->data['form'][0])) {
 
         <div class="content-adm">
             <form method="POST" action="" id="form-edit-conf-emails" class="form-adm">
+                <?php echo \Core\Form::token(); ?>
                 <?php
                 $id = "";
                 if (isset($valorForm['id'])) {

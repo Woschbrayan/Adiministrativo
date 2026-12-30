@@ -39,7 +39,7 @@ class AdmsListColors
     }
 
     /**
-     * @return bool Retorna os registros do BD
+     * @return mixed Retorna os registros do BD
      */
     function getResultBd(): array|null
     {
@@ -47,7 +47,7 @@ class AdmsListColors
     }
 
     /**
-     * @return bool Retorna a paginação
+     * @return mixed Retorna a paginação
      */
     function getResultPg(): string|null
     {
@@ -60,7 +60,7 @@ class AdmsListColors
      * @param integer|null $page
      * @return void
      */
-    public function listColors(int $page = null):void
+    public function listColors(?int $page = null):void
     {
         $this->page = (int) $page ? $page : 1;
 
@@ -73,7 +73,7 @@ class AdmsListColors
         $listColors->fullRead("SELECT id, name, color 
                             FROM adms_colors
                             ORDER BY id DESC
-                            LIMIT :limit OFFSET :offset", "limit={$this->limitResult}&offset={$pagination->getOffset()}");
+                            LIMIT :limit OFFSET :offset", ['limit' => $this->limitResult, 'offset' => $pagination->getOffset()]);
 
         $this->resultBd = $listColors->getResult();        
         if($this->resultBd){

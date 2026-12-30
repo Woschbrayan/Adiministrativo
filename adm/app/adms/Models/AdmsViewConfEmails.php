@@ -33,7 +33,7 @@ class AdmsViewConfEmails
     }
 
     /**
-     * @return bool Retorna os detalhes do registro
+     * @return mixed Retorna os detalhes do registro
      */
     function getResultBd(): array|null
     {
@@ -55,7 +55,7 @@ class AdmsViewConfEmails
         $viewConfEmails->fullRead("SELECT id, title, name, email, host, username, smtpsecure, port, created, modified
                     FROM adms_confs_emails 
                     WHERE id=:id
-                    LIMIT :limit", "id={$this->id}&limit=1");
+                    LIMIT :limit", ['id' => $this->id, 'limit' => 1]);
 
         $this->resultBd = $viewConfEmails->getResult();        
         if ($this->resultBd) {

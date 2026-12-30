@@ -50,7 +50,7 @@ if (!defined('C8L6K7E')) {
                                     <?php
                                     echo "<a href='" . URLADM . "view-sits-users/index/$id'>Visualizar</a>";
                                     echo "<a href='" . URLADM . "edit-sits-users/index/$id'>Editar</a>";
-                                    echo "<a href='" . URLADM . "delete-sits-users/index/$id' onclick='return confirm(\"Tem certeza que deseja excluir este registro?\")'>Apagar</a>";
+                                    echo \Core\Form::deleteButton("delete-sits-users", $id);
                                     ?>
                                 </div>
                             </div>

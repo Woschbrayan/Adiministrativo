@@ -49,13 +49,13 @@ class AdmsUpdate extends AdmsConn
      * @param string|null|null $parseString
      * @return void
      */
-    public function exeUpdate(string $table, array $data, string|null $terms = null, string|null $parseString = null): void
+    public function exeUpdate(string $table, array $data, string|null $terms = null, array $params = []): void
     {
         $this->table = $table;
         $this->data = $data;
         $this->terms = $terms;
 
-        parse_str($parseString, $this->value);
+        $this->value = $params;
 
         $this->exeReplaceValues();
     }
@@ -68,7 +68,7 @@ class AdmsUpdate extends AdmsConn
     private function exeReplaceValues(): void
     {
         foreach ($this->data as $key => $value) {
-            $values[] = $key . "=:" . $key;
+            $values[] = "`{$key}`=:{$key}";
         }
         $values = implode(', ', $values);
 
