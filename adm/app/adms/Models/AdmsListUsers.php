@@ -60,7 +60,7 @@ class AdmsListUsers
      * @param integer|null $page
      * @return void
      */
-    public function listUsers(int $page = null):void
+    public function listUsers(?int $page = null):void
     {
         $this->page = (int) $page ? $page : 1;
 

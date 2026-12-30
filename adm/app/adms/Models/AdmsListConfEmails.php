@@ -60,7 +60,7 @@ class AdmsListConfEmails
      * @param integer|null $page
      * @return void
      */
-    public function listConfEmails(int $page = null):void
+    public function listConfEmails(?int $page = null):void
     {
         $this->page = (int) $page ? $page : 1;
 
